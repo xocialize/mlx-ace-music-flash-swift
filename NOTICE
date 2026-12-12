@@ -1,0 +1,19 @@
+mlx-ace-music-flash-swift
+Copyright (c) 2026 Xocialize. MIT (LICENSE).
+
+Built with ACE Music (https://acemusic.ai).
+
+ACE Music v1 Flash is licensed under the ACE Music v1 Flash Community License
+Agreement, Copyright © 2026 TimeDomain, Inc. All Rights Reserved.
+(LICENSES/ACE-Music-v1-Flash-Community-License.txt.) This repository contains no
+ACE Music v1 Flash weights; it reads the official files you download from
+ACE-Music/ACE-Music-V1-Flash.
+
+The Swift code is a translation of ACE Music v1 Flash's Python-MLX runtime
+(https://github.com/ACE-Music/ACE-Music-V1-Flash @ bcd16f8), licensed under the
+Apache License 2.0 (LICENSES/Apache-2.0.txt). The translation is new code written
+for Swift; no upstream file is included. The audio decoder's architecture is
+εar-VAE2, Copyright 2026 Epsilon Acoustic Revolution Lab, Apache License 2.0.
+
+Sources/ACEMusicFlashCore/Resources/langid is derived from py3langid 0.3.0's
+model, BSD 3-Clause (LICENSES/BSD-3-Clause-py3langid.txt).

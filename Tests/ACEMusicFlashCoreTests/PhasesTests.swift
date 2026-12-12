@@ -11,3 +11,8 @@ import Testing
     let q = FlashDecoderWeights.phases(kernel: 3, stride: 1)
     #expect(q.count == 1 && q[0].low == 1 && q[0].high == 1 && q[0].taps == [0: [2, 1, 0]])
 }
+
+@Test func bundledLanguageIdentifierLoads() throws {
+    let lid = try LanguageIdentifier.bundled()
+    #expect(lid.classify("Morning light on the kitchen floor, coffee steam and an open door").language == "en")
+}

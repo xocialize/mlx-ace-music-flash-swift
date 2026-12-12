@@ -20,6 +20,12 @@ public final class LanguageIdentifier: @unchecked Sendable {
     let nextMove: [Int32]
     let output: [Int32: [Int32]]
 
+    /// The resource this package carries (py3langid 0.3.0's model restricted to its training languages, BSD-3-Clause).
+    public static func bundled() throws -> LanguageIdentifier {
+        guard let url = Bundle.module.url(forResource: "langid", withExtension: nil) else { throw FlashLoadError.missing("langid resource") }
+        return try LanguageIdentifier(directory: url)
+    }
+
     public init(directory: URL) throws {
         let arrays = try loadArrays(url: directory.appendingPathComponent("langid.safetensors"))
         guard let ptc = arrays["nb_ptc"], let pc = arrays["nb_pc"], let next = arrays["tk_nextmove"] else {

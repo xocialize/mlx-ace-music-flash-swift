@@ -4,9 +4,10 @@
 //
 // Licence. This package's code is MIT. It contains no weights and never writes converted ones: it reads the official files
 // from ACE-Music/ACE-Music-V1-Flash at a pinned revision. Those weights are under the ACE Music v1 Flash Community License
-// (TimeDomain, Inc.); the decoder's are Apache-2.0 (Epsilon Acoustic Revolution Lab). Operator scope (AB-D-0321): the only
-// consumer is a private Gaea plugin, never a product directly. Attribution the licence requires: "ACE Music", linked to
-// https://acemusic.ai.
+// (TimeDomain, Inc.), the audio decoder's included; the decoder's architecture code is Apache-2.0 (Epsilon Acoustic
+// Revolution Lab). Operator scope (AB-D-0321): a free
+// Gaea plugin, never embedded in a product that is sold. Attribution the licence requires: "ACE Music", linked to
+// https://acemusic.ai. The ported code follows upstream's Apache-2.0 code; THIRD_PARTY_NOTICES.md has the grant chain.
 //
 // Pipeline (ACEMusicFlashCore, 1:1 with upstream):
 //   • Language model — Qwen3.5-2B (24 layers, GDN + gated attention 3:1) run as a loop: layers 0–7, the core 8–15 twice,
@@ -40,6 +41,7 @@ let package = Package(
                 .product(name: "MLXRandom", package: "mlx-swift"),
             ],
             path: "Sources/ACEMusicFlashCore",
+            resources: [.copy("Resources/langid")],
             swiftSettings: [.swiftLanguageMode(.v5)]
         ),
         .executableTarget(

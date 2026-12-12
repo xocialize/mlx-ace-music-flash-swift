@@ -195,7 +195,7 @@ func runRender() throws {
 
     // ---- DiT, decoder, timeline
     t = Date()
-    let identifier = try LanguageIdentifier(directory: URL(fileURLWithPath: arg("--langid")!))
+    let identifier = try arg("--langid").map { try LanguageIdentifier(directory: URL(fileURLWithPath: $0)) } ?? LanguageIdentifier.bundled()
     let dit = try FlashDiT(directory: weights.appendingPathComponent("dit"), identifier: identifier)
     let decoder = try FlashDecoder(directory: weights.appendingPathComponent("decoder"), dtype: .float16)
     report["audio_load_s"] = Date().timeIntervalSince(t)
