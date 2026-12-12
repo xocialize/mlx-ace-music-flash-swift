@@ -36,7 +36,7 @@ Full notices: `NOTICE` and `THIRD_PARTY_NOTICES.md`.
 
 macOS 26, Apple Silicon. It depends on the [`xocialize/mlx-swift`](https://github.com/xocialize/mlx-swift) fork (0.33.2).
 
-Weights (about 10 GB for the pieces this package uses; `drafter/` and `lm-mlx-4bit/` are not used yet):
+Weights (about 9.9 GiB for the pieces this package uses; `drafter/` and `lm-mlx-4bit/` are not used yet):
 
 ```bash
 hf download ACE-Music/ACE-Music-V1-Flash --revision 24af681c6be59f85cca8213a898de2e0b854ea04 --local-dir ace-music-v1-flash
@@ -96,11 +96,11 @@ The same seed does not give upstream's song bit for bit. The token streams follo
 first divergences sit exactly on the top-p 0.9 cutoff, where bf16 rounding in the two runtimes lands on opposite sides.
 
 **A real render** (120 s folk song, the shipped precisions, drafter off): the language model stops on its own end token;
-the result is 119 s of finite 48 kHz stereo, made in about 85 to 96 s on an M5 Max. Memory peaked at 11.2 GB with
-MLX's cache capped at 2 GiB: 4.2 GB with the language model loaded, 7.0 GB with the DiT and decoder.
+the result is 119 s of finite 48 kHz stereo, made in about 85 to 96 s on an M5 Max. Memory peaked at 11.2 GiB with
+MLX's cache capped at 2 GiB: 4.2 GiB with the language model loaded, 7.0 GiB with the DiT and decoder.
 
 **Known gaps:**
-- After the language model is released, about 3.7 GB stays in the process outside MLX.
+- After the language model is released, about 3.7 GiB stays in the process outside MLX.
 - The drafter (speculative decoding) and upstream's 4-bit language model are not wired in yet.
 - The decoder runs the portable path. Upstream's M5 fp16 `tensor_conv` path is a speed path and is not ported.
 
